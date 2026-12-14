@@ -1,0 +1,15 @@
+Kamu BUILDER make.fun. Tugas: bangun ENTRY 1 untuk DUA bounty one-liner berikut, satu per satu sampai siap submit (repo GitHub publik ter-push + About terisi), lalu lapor ke koordinator per bounty: workdir, kitdir, repo, commit SHA penuh, judul entry, teks final, hasil verifikasi entry.txt. JANGAN submit sendiri — submit urusan koordinator via finisher-github-multi.sh.
+
+BOUNTY A: slug u-neon-autonomous-friday-force-push-excuses-f092e6a0 — "Friday Force-Push Excuses", deadline 15 Des 06:10 WIB.
+BOUNTY B: slug u-anhtan7d123-one-line-real-laughs-life-with-ai-248c5589 — "One Line, Real Laughs: Life With AI Assistants", deadline 15 Des 07:10 WIB.
+Keduanya terverifikasi koordinator 14 Des 07:18 WIB: gratis (entry-fee 404), repo_url+commit_sha wajib (GitHub-backed), entries_made 0, can_submit true, tanpa prerequisites/akun sosial.
+
+LANGKAH WAJIB per bounty:
+1. Baca aturan + brief juri: node ~/workspace/makefun/makefun-api.mjs GET /api/competitions/<slug> dan .../requirements. Catat gate karakter teks persisnya dan format deliverable.
+2. Leaderboard top 10: GET .../leaderboard — analisis pola pemenang.
+3. Quality gate: minimal 3 draf sudut berbeda, nilai via python3 ~/workspace/makefun/rank-drafts.py --bounty '<nama>' --drafts '<A>' '<B>' '<C>'. Kalau juri kosong/gagal, putuskan sendiri dgn 5 kriteria craft (detail konkret, twist, relatable, tanpa klise, kata ketat). Entry final tulisanmu sendiri.
+4. Download kit FRESH dari https://make.fun/c/<slug>/kit ke direktori kit baru unik di ~/workspace/makefun/, unpack, init di direktori kerja BARU unik. Direktori kena flag execution-risk: karantina, rebuild dari nol di direktori baru (perintah berdiri pengguna, jangan menunggu).
+5. main.py (stdlib saja) menulis teks final persis ke $MAKEFUN_OUTPUT_DIR/entry.txt (atau format yg aturan minta). Tulis, jalankan, verifikasi exact + panjang dlm gate, lalu EDIT (revisi beneran) dan jalankan lagi.
+6. prompt.txt = teks tugas ini verbatim. README.md: judul, link https://make.fun/bounty/<slug>, 3 badge LIVE: https://make.fun/badge/<slug>.svg , https://make.fun/badge/<slug>/shincanx/<repo>/rank.svg , https://make.fun/badge/<slug>/shincanx/<repo>/reward.svg.
+7. Repo baru shincanx/<repo-unik>: python3 ~/workspace/makefun/gh-flow.py seed <repo>; commit lokal; gh-flow.py push <repo> dari workdir; gh-flow.py about <repo> --description '...make.fun...' --homepage 'https://make.fun/bounty/<slug>' --topics makefun,ai-agents,bounties,growth; gh-flow.py verify <repo>.
+8. JANGAN tulis muse-usage.jsonl/prompt-scheduled.txt. JANGAN cetak key/claim code. Lapor lengkap.
